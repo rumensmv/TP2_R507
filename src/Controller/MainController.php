@@ -56,6 +56,7 @@ final class MainController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $contact->setCreatedAt(new \DateTimeImmutable('now'));
+            $contact->setStatus('Nouveau');
 
             $em->persist($contact);
             $em->flush();
