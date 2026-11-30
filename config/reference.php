@@ -927,6 +927,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  * }
  * @psalm-type DoctrineMigrationsConfig = array{
+ *     enable_service_migrations?: bool|Param, // Whether to enable fetching migrations from the service container. // Default: false
  *     migrations_paths?: array<string, scalar|Param|null>,
  *     services?: array<string, scalar|Param|null>,
  *     factories?: array<string, scalar|Param|null>,
@@ -1376,9 +1377,11 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     handlers?: array<string, array{ // Default: []
  *         type?: scalar|Param|null,
  *         id?: scalar|Param|null,
+ *         enabled?: bool|Param, // Default: true
  *         priority?: scalar|Param|null, // Default: 0
  *         level?: scalar|Param|null, // Default: "DEBUG"
  *         bubble?: bool|Param, // Default: true
+ *         interactive_only?: bool|Param, // Default: false
  *         app_name?: scalar|Param|null, // Default: null
  *         fill_extra_context?: bool|Param, // Default: false
  *         include_stacktraces?: bool|Param, // Default: false
@@ -1425,6 +1428,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         include_extra?: scalar|Param|null, // Default: false
  *         icon_emoji?: scalar|Param|null, // Default: null
  *         webhook_url?: scalar|Param|null,
+ *         exclude_fields?: list<scalar|Param|null>,
  *         team?: scalar|Param|null,
  *         notify?: scalar|Param|null, // Default: false
  *         nickname?: scalar|Param|null, // Default: "Monolog"
@@ -1457,6 +1461,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         disable_notification?: bool|Param|null, // Default: null
  *         split_long_messages?: bool|Param, // Default: false
  *         delay_between_messages?: bool|Param, // Default: false
+ *         topic?: int|Param, // Default: null
  *         factor?: int|Param, // Default: 1
  *         tags?: Param|string|list<scalar|Param|null>,
  *         console_formater_options?: mixed, // Deprecated: "monolog.handlers..console_formater_options.console_formater_options" is deprecated, use "monolog.handlers..console_formater_options.console_formatter_options" instead.
@@ -1468,6 +1473,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             hostname?: scalar|Param|null,
  *             port?: scalar|Param|null, // Default: 12201
  *             chunk_size?: scalar|Param|null, // Default: 1420
+ *             encoder?: "json"|"compressed_json"|Param,
  *         },
  *         mongo?: Param|string|array{
  *             id?: scalar|Param|null,
@@ -1478,8 +1484,17 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             database?: scalar|Param|null, // Default: "monolog"
  *             collection?: scalar|Param|null, // Default: "logs"
  *         },
+ *         mongodb?: Param|string|array{
+ *             id?: scalar|Param|null, // ID of a MongoDB\Client service
+ *             uri?: scalar|Param|null,
+ *             username?: scalar|Param|null,
+ *             password?: scalar|Param|null,
+ *             database?: scalar|Param|null, // Default: "monolog"
+ *             collection?: scalar|Param|null, // Default: "logs"
+ *         },
  *         elasticsearch?: Param|string|array{
  *             id?: scalar|Param|null,
+ *             hosts?: list<scalar|Param|null>,
  *             host?: scalar|Param|null,
  *             port?: scalar|Param|null, // Default: 9200
  *             transport?: scalar|Param|null, // Default: "Http"
