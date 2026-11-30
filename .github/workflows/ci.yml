@@ -43,6 +43,16 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
+      - name: PHPStan Static Analysis
+        run: vendor/bin/phpstan analyse
+      
+      - name: PHP CS Fixer
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: Security Check
+        run: |
+          symfony check:security
+
       - name: Setup test database
         env:
           DATABASE_URL: "mysql://symfony:symfony@127.0.0.1:3306/symfony"
